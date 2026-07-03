@@ -35,13 +35,13 @@ st.header("Conformity Index (CI)")
 V_RI = st.number_input(
     "Reference Isodose Volume (V_RI)",
     min_value=0.0,
-    format="%.3f"
+    format="%.2f"
 )
 
 V_PTV = st.number_input(
     "PTV Volume (V_PTV)",
     min_value=0.0,
-    format="%.3f"
+    format="%.2f"
 )
 
 if st.button("Calculate CI"):
@@ -50,7 +50,7 @@ if st.button("Calculate CI"):
 
         CI = V_RI / V_PTV
 
-        st.success(f"CI = {CI:.3f}")
+        st.success(f"CI = {CI:.2f}")
 
         if 1.0 <= CI <= 1.2:
             st.info("Excellent conformity")
@@ -75,19 +75,19 @@ st.header("Paddick Conformity Index")
 TV_PIV = st.number_input(
     "TV covered by Prescription Isodose (TV_PIV)",
     min_value=0.0,
-    format="%.3f"
+    format="%.2f"
 )
 
 TV = st.number_input(
     "Target Volume (TV)",
     min_value=0.0,
-    format="%.3f"
+    format="%.2f"
 )
 
 PIV = st.number_input(
     "Prescription Isodose Volume (PIV)",
     min_value=0.0,
-    format="%.3f"
+    format="%.2f"
 )
 
 if st.button("Calculate Paddick CI"):
@@ -96,7 +96,7 @@ if st.button("Calculate Paddick CI"):
 
         paddick = (TV_PIV ** 2) / (TV * PIV)
 
-        st.success(f"Paddick CI = {paddick:.3f}")
+        st.success(f"Paddick CI = {paddick:.2f}")
 
         if 0.7 <= paddick <= 1.0:
             st.info("Excellent conformity")
@@ -118,13 +118,13 @@ st.header("Homogeneity Index (HI)")
 D2 = st.number_input(
     "D2%",
     min_value=0.0,
-    format="%.3f"
+    format="%.2f"
 )
 
 D98 = st.number_input(
     "D98%",
     min_value=0.0,
-    format="%.3f"
+    format="%.2f"
 )
 
 if st.button("Calculate HI"):
@@ -133,7 +133,7 @@ if st.button("Calculate HI"):
 
         HI = D2 / D98
 
-        st.success(f"HI = {HI:.3f}")
+        st.success(f"HI = {HI:.2f}")
 
         if 1.0 <= HI <= 1.3:
             st.info("Good homogeneity")
@@ -155,13 +155,13 @@ st.header("Gradient Index (GI)")
 V50 = st.number_input(
     "V50%",
     min_value=0.0,
-    format="%.3f"
+    format="%.2f"
 )
 
 V100 = st.number_input(
     "V100%",
     min_value=0.0,
-    format="%.3f"
+    format="%.2f"
 )
 
 if st.button("Calculate GI"):
@@ -170,7 +170,7 @@ if st.button("Calculate GI"):
 
         GI = V50 / V100
 
-        st.success(f"GI = {GI:.3f}")
+        st.success(f"GI = {GI:.2f}")
 
         if GI < 3:
             st.info("Excellent gradient")
